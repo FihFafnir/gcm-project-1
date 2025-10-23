@@ -10,5 +10,13 @@
 │ └ 󰌞 screen.js
 └  web
   │  public
-  │ └ 󰌝 index.html
+  │ │  scripts
+  │ │ │  libs
+  │ │ │ │ 󰌞 auth.js
+  │ │ │ │ 󰌞 cookies.js
+  │ │ │ └ 󰌞 redirect.js            
+  │ │ │ 󰌞 index.js
+  │ │ └ 󰌞 login.js
+  │ │ 󰌝 index.html
+  │ └ 󰌝 login.html  
   └ 󰘦 config.json
