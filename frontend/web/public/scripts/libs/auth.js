@@ -1,32 +1,31 @@
 import { getCookie, removeCookie, setSecureCookie } from "./cookies.js";
+import config from "../../../config.js";
 
 function hasSession() {
   const session = getCookie("session");
   return !!session;
 }
 
-function checkCredentials(email, password) {
-  if (typeof email !== "string" || typeof password !== "string") {
-    return false;
+async function login(email, password) {
+  const url = new URL("/api/auth/login", config.backend.url);
+  const body = JSON.stringify({
+    email: email.trim(),
+    password: password.trim(),
+  });
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body,
+  });
+
+  if (!response.ok) {
+    return alert("Credenciais Inválidas");
   }
 
-  return email.length > 0 && password.length > 0;
-}
-
-function openSession() {
-  const session = {
-    access_token: "access_token",
-  };
-
-  setSecureCookie("session", JSON.stringify(session));
-}
-
-function login(email, password) {
-  const checked = checkCredentials(email, password);
-
-  if (checked) {
-    return openSession();
-  }
+  setSecureCookie("session", JSON.stringify(response));
 }
 
 function logout() {

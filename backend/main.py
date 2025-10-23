@@ -1,9 +1,18 @@
 import json
+import os
 
 from fastapi import FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_credentials=True,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class User(BaseModel):
@@ -13,7 +22,10 @@ class User(BaseModel):
 
 @app.post("/api/auth/login", status_code=status.HTTP_200_OK)
 async def login(user: User):
-    with open("./config.json") as config:
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(base_dir, "config.json")
+
+    with open(config_path) as config:
         parsed_config = json.loads(config.read())
 
         if (

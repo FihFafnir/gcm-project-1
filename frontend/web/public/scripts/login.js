@@ -6,7 +6,7 @@ const inputs = {
   password: document.getElementById("password"),
 };
 const button = document.querySelector('button[type="submit"]');
-button.onclick = () => login(inputs.email.value, inputs.password.value);
+button.onclick = async () => login(inputs.email.value, inputs.password.value);
 
 if (hasSession()) {
   toHomePage();
